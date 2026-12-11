@@ -58,7 +58,7 @@ static char get_selected_operation()
     return operation[0];
 }
 
-static Rational preform_operation(Rational& obj1, const Rational& obj2)
+static Rational preform_operation(Rational obj1, const Rational& obj2)
 {
     switch (get_selected_operation())
     {
@@ -88,10 +88,23 @@ Rational get_rational_object()
             return Rational(userString);
         }
         cout << "That is not a valid number. Try again"<<endl;
-
     } while (!validRational);
 }
 
+static int get_valid_number(const string& prompt)
+{
+    bool validNumber = false;
+    do
+    {
+        string userString = get_valid_string(prompt);
+        if (Rational::is_integer(userString))
+        {
+            validNumber = true;
+            return stoi(userString);
+        }
+        cout << "That is not a valid number. Try again"<<endl;
+    } while (!validNumber);
+}
 static int do_operation_demos()
 {
     bool validRational = true;
@@ -103,11 +116,13 @@ static int do_operation_demos()
             Rational obj1 = get_rational_object();
 
             cout << " ================ Creating a Rational object 2 ================ " << endl;
-            Rational obj2 = get_rational_object();
+            int numerInt = get_valid_number("Enter Numerator: ");
+            int denomInt = get_valid_number("Enter Denominator: ");
+            Rational obj2 = Rational(numerInt, denomInt);
 
-            Rational rationalFinal = preform_operation(obj1, obj2);
+            Rational obj3 = preform_operation(obj1, obj2);
             cout << " ================ Rational final object created" << endl;
-            cout << rationalFinal << endl;
+            cout << obj3 << endl;
         } catch (invalid_argument& e)
         {
             validRational = false;

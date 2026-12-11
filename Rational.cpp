@@ -39,16 +39,24 @@ Rational::Rational(const string& text)
     }
     size_t slash = text.find('/');
 
+
     // If it cannot find the slash
     if (slash == string::npos)
     {
-        Rational(stoi(text));
+        if (text == "0")
+        {
+            Rational();
+        } else
+        {
+            Rational(stoi(text));
+        }
     }
     else
     {
         int numer = stoi(text.substr(0, slash)); // Everything before the slash
         int denom = stoi(text.substr(slash + 1)); // Everything after the slash
 
+        // Rational(numer, denom);
         set_value(numer, denom);
     }
 }
@@ -114,10 +122,9 @@ Rational::Rational(const string& text)
         cout << " -- Operator Overload '>' -- " << endl;
 
         // a * c
-        int obj1Result = (obj1.numerator * obj2.denominator); // (a/b) * (b*d) = a·d (the bs cancel)
-
+        int obj1Result = (obj1.numerator * obj2.denominator);
         // c * b
-        int obj2Result = (obj2.numerator * obj1.denominator); // (c/d) * (b*d) = c·b (the ds cancel)
+        int obj2Result = (obj2.numerator * obj1.denominator);
         return (obj1Result > obj2Result);
     }
 
@@ -155,8 +162,11 @@ void Rational::set_value(const int& numer, const int& denom)
         throw invalid_argument("Denominator cannot be zero");
     }
 
-    //Flips to make numerator possitive ans assigns appropriately
-    if (numer > 0 && denom < 0)
+    if (numer == 0 && denom == 1)
+    {
+        numerator = 0;
+        denominator = 1;
+    } else if (numer > 0 && denom < 0)
     {
         denominator = abs(denom);
         numerator = numer * -1;
@@ -188,9 +198,11 @@ bool Rational::is_whole_number() const
 
 void Rational::normalize()
 {
+    cout << " -- Normalizing Method -- " << endl;
     int greatestFactor = get_GCF(numerator, denominator);
     if (greatestFactor != 1)
     {
+        cout << greatestFactor << endl;
         numerator = numerator / greatestFactor;
         denominator = denominator / greatestFactor;
     }
@@ -254,7 +266,6 @@ int Rational::get_greatest_factor() const
 
 int Rational::get_GCF(int numer, int denom)
 {
-    // make both possitive
     numer = abs(numer);
     denom = abs(denom);
 
@@ -266,6 +277,3 @@ int Rational::get_GCF(int numer, int denom)
 
     return numer;
 }
-
-
-
